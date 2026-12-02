@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competia - Blog & Artikel</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Inter & FontAwesome Icon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img
+            src="logo.png"
+            alt="Competia Logo"
+            class="logo-img"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="logo-text">Competia</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="submit.html">Submit Lomba</a></li>
+          <li><a href="saved.html">Saved Lomba</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+          <li><a href="blog.html" class="active">Blog & Artikel</a></li>
+        </ul>
+
+        <a href="kontak.html" class="btn-hubungi">Hubungi Kami</a>
+      </div>
+    </nav>
+
+    <!-- HEADER BLOG & SEARCH BANNER -->
+    <section class="blog-hero">
+      <div class="blog-hero-content">
+        <h1 class="blog-hero-title">Blog & Artikel</h1>
+        <p class="blog-hero-subtitle">
+          Tips, panduan, dan inspirasi seputar lomba untuk meningkatkan peluang
+          kemenanganmu.
+        </p>
+
+        <!-- SEARCH BAR ARTIKEL -->
+        <div class="blog-search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="searchBlogInput"
+            placeholder="Cari artikel atau panduan menulis..."
+            onkeypress="handleBlogSearchKey(event)"
+          />
+          <button class="btn-cari-blog" onclick="cariArtikel()">Cari</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID ARTIKEL -->
+    <main class="section-container blog-container">
+      <div id="gridArtikel" class="blog-grid">
+        <!-- Card 1 -->
+        <article class="card-blog">
+          <div class="blog-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600"
+              alt="Tips Menulis Esai"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="badge-blog-tag">Tips Menulis</span>
+              <span class="blog-date">02 Okt 2024</span>
+            </div>
+            <h3 class="blog-title">
+              10 Tips Ampuh Menulis Esai Ilmiah Agar Lolos Kurasi Juri
+            </h3>
+            <p class="blog-desc">
+              Menulis esai ilmiah membutuhkan metode riset yang kuat dan cara
+              penuturan yang rasional. Simak panduan lengkap menyusun argumen
+              akademis di sini.
+            </p>
+            <a
+              href="#"
+              class="link-baca"
+              onclick="alert('Membuka artikel esai...')"
+              >Baca selengkapnya &gt;</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card-blog">
+          <div class="blog-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600"
+              alt="Teori Warna UI/UX"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="badge-blog-tag">Tutorial UI/UX</span>
+              <span class="blog-date">28 Sep 2024</span>
+            </div>
+            <h3 class="blog-title">
+              Menguasai Teori Warna dalam Mendesain Landing Page yang Estetik
+            </h3>
+            <p class="blog-desc">
+              Warna memiliki peran psikologis yang krusial untuk konversi produk
+              digitalmu. Pelajari harmoni warna utama dan penerapannya di Figma.
+            </p>
+            <a
+              href="#"
+              class="link-baca"
+              onclick="alert('Membuka artikel UI/UX...')"
+              >Baca selengkapnya &gt;</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card-blog">
+          <div class="blog-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600"
+              alt="Komposisi Foto"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="badge-blog-tag">Fotografi</span>
+              <span class="blog-date">05 Sep 2024</span>
+            </div>
+            <h3 class="blog-title">
+              Trik Komposisi Foto yang Menawan Juri Lomba Fotografi
+            </h3>
+            <p class="blog-desc">
+              Aturan Rule of Thirds bukanlah satu-satunya. Kuasai framing
+              kreatif, leading lines, dan pencahayaan dramatis untuk menyihir
+              pandangan kurator.
+            </p>
+            <a
+              href="#"
+              class="link-baca"
+              onclick="alert('Membuka artikel fotografi...')"
+              >Baca selengkapnya &gt;</a
+            >
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card-blog">
+          <div class="blog-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600"
+              alt="Pitching Business Plan"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="badge-blog-tag">Bisnis & Startup</span>
+              <span class="blog-date">22 Agt 2024</span>
+            </div>
+            <h3 class="blog-title">
+              Cara Efektif Pitching Business Plan di Depan Investor
+            </h3>
+            <p class="blog-desc">
+              Bagaimana cara merangkum proyeksi keuangan 5 tahun ke depan
+              menjadi presentasi 10 slide yang bernas dan meyakinkan? Simak
+              selengkapnya.
+            </p>
+            <a
+              href="#"
+              class="link-baca"
+              onclick="alert('Membuka artikel bisnis...')"
+              >Baca selengkapnya &gt;</a
+            >
+          </div>
+        </article>
+      </div>
+
+      <!-- TEMPAT PESAN JIKA ARTIKEL TIDAK DITEMUKAN -->
+      <div id="noArticleBox" class="no-article-state" style="display: none">
+        <i class="fa-regular fa-newspaper"></i>
+        <h3>Artikel Tidak Ditemukan</h3>
+        <p>
+          Maaf, tidak ada artikel atau panduan yang cocok dengan kata kunci
+          tersebut.
+        </p>
+        <button class="btn-reset-blog" onclick="resetSearchBlog()">
+          Tampilkan Semua Artikel
+        </button>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <a href="index.html" class="logo">
+            <img
+              src="logo.png"
+              alt="Competia Logo"
+              class="logo-img"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="logo-text">Competia</span>
+          </a>
+          <div class="footer-links">
+            <a href="kontak.html">Hubungi Kami</a>
+            <a href="about.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <span class="ikuti-text">Ikuti Kami</span>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT PENCARIAN ARTIKEL -->
+    <script>
+      const dataArtikel = [
+        {
+          id: 1,
+          title: "10 Tips Ampuh Menulis Esai Ilmiah Agar Lolos Kurasi Juri",
+          tag: "Tips Menulis",
+          date: "02 Okt 2024",
+          desc: "Menulis esai ilmiah membutuhkan metode riset yang kuat dan cara penuturan yang rasional. Simak panduan lengkap menyusun argumen akademis di sini.",
+          img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600",
+        },
+        {
+          id: 2,
+          title:
+            "Menguasai Teori Warna dalam Mendesain Landing Page yang Estetik",
+          tag: "Tutorial UI/UX",
+          date: "28 Sep 2024",
+          desc: "Warna memiliki peran psikologis yang krusial untuk konversi produk digitalmu. Pelajari harmoni warna utama dan penerapannya di Figma.",
+          img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600",
+        },
+        {
+          id: 3,
+          title: "Trik Komposisi Foto yang Menawan Juri Lomba Fotografi",
+          tag: "Fotografi",
+          date: "05 Sep 2024",
+          desc: "Aturan Rule of Thirds bukanlah satu-satunya. Kuasai framing kreatif, leading lines, dan pencahayaan dramatis untuk menyihir pandangan kurator.",
+          img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600",
+        },
+        {
+          id: 4,
+          title: "Cara Efektif Pitching Business Plan di Depan Investor",
+          tag: "Bisnis & Startup",
+          date: "22 Agt 2024",
+          desc: "Bagaimana cara merangkum proyeksi keuangan 5 tahun ke depan menjadi presentasi 10 slide yang bernas dan meyakinkan? Simak selengkapnya.",
+          img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600",
+        },
+      ];
+
+      function handleBlogSearchKey(e) {
+        if (e.key === "Enter") {
+          cariArtikel();
+        }
+      }
+
+      function cariArtikel() {
+        const query = document
+          .getElementById("searchBlogInput")
+          .value.trim()
+          .toLowerCase();
+        const grid = document.getElementById("gridArtikel");
+        const noBox = document.getElementById("noArticleBox");
+
+        const hasil = dataArtikel.filter((item) => {
+          return (
+            item.title.toLowerCase().includes(query) ||
+            item.tag.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query)
+          );
+        });
+
+        grid.innerHTML = "";
+
+        if (hasil.length === 0) {
+          grid.style.display = "none";
+          noBox.style.display = "block";
+        } else {
+          grid.style.display = "grid";
+          noBox.style.display = "none";
+
+          hasil.forEach((item) => {
+            const cardHTML = `
+              <article class="card-blog">
+                <div class="blog-img-wrapper">
+                  <img src="${item.img}" alt="${item.title}" />
+                </div>
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <span class="badge-blog-tag">${item.tag}</span>
+                    <span class="blog-date">${item.date}</span>
+                  </div>
+                  <h3 class="blog-title">${item.title}</h3>
+                  <p class="blog-desc">${item.desc}</p>
+                  <a href="#" class="link-baca" onclick="alert('Membuka artikel...')">Baca selengkapnya &gt;</a>
+                </div>
+              </article>
+            `;
+            grid.innerHTML += cardHTML;
+          });
+        }
+      }
+
+      function resetSearchBlog() {
+        document.getElementById("searchBlogInput").value = "";
+        cariArtikel();
+      }
+    </script>
+  </body>
+</html>

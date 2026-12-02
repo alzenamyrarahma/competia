@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competia - Submit New Lomba</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Inter & FontAwesome Icon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img
+            src="logo.png"
+            alt="Competia Logo"
+            class="logo-img"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="logo-text">Competia</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="submit.html" class="active">Submit Lomba</a></li>
+          <li><a href="saved.html">Saved Lomba</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+          <li><a href="blog.html">Blog & Artikel</a></li>
+        </ul>
+
+        <a href="kontak.html" class="btn-hubungi">Hubungi Kami</a>
+      </div>
+    </nav>
+
+    <!-- HEADER BANNER SUBMIT -->
+    <section class="submit-hero">
+      <div class="submit-hero-content">
+        <h1 class="submit-hero-title">Submit New Lomba</h1>
+        <p class="submit-hero-subtitle">
+          Publikasikan kompetisimu secara gratis dan jangkau ratusan ribu
+          kontestan berkualitas di Indonesia.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT FORM & KETENTUAN -->
+    <main class="section-container submit-container">
+      <!-- FORMULIR (KIRI) -->
+      <div class="form-card">
+        <h2 class="form-title">Formulir Data Lomba</h2>
+
+        <form id="submitLombaForm" onsubmit="handleSubmitLomba(event)">
+          <!-- Nama Lomba -->
+          <div class="form-group">
+            <label class="form-label">Nama Lomba <span>*</span></label>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Contoh: National Business Case Competition 2024"
+              required
+            />
+          </div>
+
+          <!-- Deskripsi Lomba -->
+          <div class="form-group">
+            <label class="form-label">Deskripsi Lomba <span>*</span></label>
+            <textarea
+              class="form-textarea"
+              rows="4"
+              placeholder="Jelaskan secara singkat mengenai ketentuan, tema, dan rangkaian acara kompetisi..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Kategori -->
+          <div class="form-group">
+            <label class="form-label">Kategori <span>*</span></label>
+            <select class="form-select" required>
+              <option value="" disabled selected>
+                Pilih Kategori Kompetisi
+              </option>
+              <option value="UI/UX & Web">UI/UX & Web</option>
+              <option value="Coding & AI">Coding & AI</option>
+              <option value="Karya Tulis">Karya Tulis</option>
+              <option value="Inovasi Sosial">Inovasi Sosial</option>
+              <option value="Fotografi">Fotografi</option>
+              <option value="Bisnis & Desain">Bisnis & Desain</option>
+            </select>
+          </div>
+
+          <!-- Tanggal Mulai & Tanggal Berakhir (2 Kolom) -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Tanggal Mulai <span>*</span></label>
+              <input type="date" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tanggal Berakhir <span>*</span></label>
+              <input type="date" class="form-input" required />
+            </div>
+          </div>
+
+          <!-- Link Pendaftaran -->
+          <div class="form-group">
+            <label class="form-label"
+              >Link Pendaftaran / Website Resmi <span>*</span></label
+            >
+            <input
+              type="url"
+              class="form-input"
+              placeholder="https://website-lomba-anda.com/daftar"
+              required
+            />
+          </div>
+
+          <!-- Area Upload Poster -->
+          <div class="form-group">
+            <label class="form-label"
+              >Poster Lomba (Saran: Rasio 3:4 atau 1:1) <span>*</span></label
+            >
+            <div
+              class="upload-box"
+              onclick="document.getElementById('filePoster').click()"
+            >
+              <input
+                type="file"
+                id="filePoster"
+                accept="image/png, image/jpeg"
+                style="display: none"
+                onchange="handleFileSelect(this)"
+              />
+              <div class="upload-icon-wrapper">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <p id="uploadText" class="upload-title">Upload poster lomba</p>
+              <p class="upload-subtitle">
+                atau drag & drop file poster di sini (Maks. 5MB, format JPG/PNG)
+              </p>
+            </div>
+          </div>
+
+          <!-- Tombol Submit -->
+          <button type="submit" class="btn-submit-lomba">
+            Submit Lomba Sekarang
+          </button>
+        </form>
+      </div>
+
+      <!-- KETENTUAN POSTING (KANAN) -->
+      <div class="ketentuan-card">
+        <div class="ketentuan-header">
+          <i class="fa-regular fa-comment-dots"></i>
+          <h3>Ketentuan Posting</h3>
+        </div>
+
+        <ol class="ketentuan-list">
+          <li>
+            <span>1</span>
+            <p>
+              Pastikan data yang diisikan benar, valid, dan tidak mengandung
+              unsur SARA atau penipuan.
+            </p>
+          </li>
+          <li>
+            <span>2</span>
+            <p>
+              Deskripsi lomba harus dituliskan secara lengkap dan jelas untuk
+              mempermudah calon kontestan.
+            </p>
+          </li>
+          <li>
+            <span>3</span>
+            <p>
+              Poster wajib menyertakan resolusi gambar yang jelas, tulisan di
+              poster dapat terbaca dengan baik.
+            </p>
+          </li>
+          <li>
+            <span>4</span>
+            <p>
+              Sertakan link pendaftaran resmi dari penyelenggara, bukan
+              shortlink mencurigakan.
+            </p>
+          </li>
+          <li>
+            <span>5</span>
+            <p>
+              Verifikasi dan penayangan lomba akan dilakukan oleh tim admin
+              Competia dalam waktu maksimal 1x24 jam.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <a href="index.html" class="logo">
+            <img
+              src="logo.png"
+              alt="Competia Logo"
+              class="logo-img"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="logo-text">Competia</span>
+          </a>
+          <div class="footer-links">
+            <a href="kontak.html">Hubungi Kami</a>
+            <a href="about.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <span class="ikuti-text">Ikuti Kami</span>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT FORM INTERACTION -->
+    <script>
+      function handleFileSelect(input) {
+        if (input.files && input.files[0]) {
+          const fileName = input.files[0].name;
+          document.getElementById("uploadText").innerText =
+            "File Terpilih: " + fileName;
+        }
+      }
+
+      function handleSubmitLomba(e) {
+        e.preventDefault();
+        alert(
+          "Lomba berhasil disubmit! Tim Competia akan memverifikasi dalam 1x24 jam.",
+        );
+        e.target.reset();
+        document.getElementById("uploadText").innerText = "Upload poster lomba";
+      }
+    </script>
+  </body>
+</html>

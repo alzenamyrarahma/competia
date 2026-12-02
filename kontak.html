@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competia - Hubungi Kami</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Inter & FontAwesome Icon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img
+            src="logo.png"
+            alt="Competia Logo"
+            class="logo-img"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="logo-text">Competia</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="submit.html">Submit Lomba</a></li>
+          <li><a href="saved.html">Saved Lomba</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+          <li><a href="blog.html">Blog & Artikel</a></li>
+        </ul>
+
+        <a href="kontak.html" class="btn-hubungi">Hubungi Kami</a>
+      </div>
+    </nav>
+
+    <!-- SECTION HUBUNGI KAMI -->
+    <section class="kontak-hero">
+      <div class="kontak-container">
+        <!-- Header Text -->
+        <div class="kontak-header-text">
+          <h1 class="kontak-title">Hubungi Kami</h1>
+          <p class="kontak-subtitle">
+            Punya pertanyaan seputar pengajuan lomba, kerja sama sponsor, atau
+            kendala platform? Kami siap membantu.
+          </p>
+        </div>
+
+        <!-- MAIN GRID CONTENT -->
+        <div class="kontak-grid">
+          <!-- FORM KIRI -->
+          <div class="kontak-form-card">
+            <h2 class="form-title">Kirimkan Pesan Anda</h2>
+
+            <form id="kontakForm" onsubmit="handleKirimPesan(event)">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap <span>*</span></label>
+                <input
+                  type="text"
+                  class="form-input"
+                  placeholder="Contoh: Adit Prasetyo"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Alamat Email <span>*</span></label>
+                <input
+                  type="email"
+                  class="form-input"
+                  placeholder="Contoh: adit@email.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Isi Pesan Anda <span>*</span></label>
+                <textarea
+                  class="form-textarea"
+                  rows="5"
+                  placeholder="Tuliskan pertanyaan, masukan, atau tawaran kerja sama secara detail di sini..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-kirim-pesan">Kirim Pesan</button>
+            </form>
+          </div>
+
+          <!-- SIDEBAR KANAN -->
+          <div class="kontak-sidebar">
+            <!-- Card Informasi Kontak -->
+            <div class="info-kontak-card">
+              <h3 class="sidebar-title">Informasi Kontak</h3>
+
+              <div class="kontak-item">
+                <div class="icon-circle">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="info-label-sm">SUREL KANTOR</span>
+                  <p class="info-val-bold">support@competia.id</p>
+                </div>
+              </div>
+
+              <div class="kontak-item">
+                <div class="icon-circle">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <span class="info-label-sm">HUBUNGI TELEPON</span>
+                  <p class="info-val-bold">+62 (21) 4567-8910</p>
+                </div>
+              </div>
+
+              <div class="kontak-item">
+                <div class="icon-circle">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="info-label-sm">ALAMAT UTAMA</span>
+                  <p class="info-val-bold">Cileunyi, Bandung</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Sosmed -->
+            <div class="sosmed-kontak-card">
+              <h3 class="sidebar-title">Ikuti Media Sosial Kami</h3>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                class="pill-instagram"
+              >
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <a href="index.html" class="logo">
+            <img
+              src="logo.png"
+              alt="Competia Logo"
+              class="logo-img"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="logo-text">Competia</span>
+          </a>
+          <div class="footer-links">
+            <a href="kontak.html">Hubungi Kami</a>
+            <a href="about.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <span class="ikuti-text">Ikuti Kami</span>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT INTERAKSI -->
+    <script>
+      function handleKirimPesan(e) {
+        e.preventDefault();
+        alert(
+          "Pesan Anda berhasil terkirim! Tim Competia akan segera membalas melalui email.",
+        );
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>

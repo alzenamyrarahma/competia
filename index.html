@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competia - Beranda</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Inter & FontAwesome Icon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="Competia Logo" class="logo-img" />
+          <span class="logo-text">Competia</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="submit.html">Submit Lomba</a></li>
+          <li><a href="saved.html">Saved Lomba</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+          <li><a href="blog.html">Blog & Artikel</a></li>
+        </ul>
+
+        <a href="kontak.html" class="btn-hubungi">Hubungi Kami</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="heroSection" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Temukan Lomba Impianmu,<br />Raih Prestasi Tanpa Batas!
+        </h1>
+        <p class="hero-subtitle">
+          Akses ke ribuan kompetisi berkualitas dari berbagai kategori di
+          seluruh Indonesia. Daftarkan diri, berkompetisi, dan buktikan
+          kemampuanmu di kancah nasional.
+        </p>
+
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="searchInputHero"
+            placeholder="Cari lomba, kategori, atau penyelenggara...."
+            onkeypress="handleSearchKeyPress(event)"
+          />
+          <button class="btn-cari" onclick="jalankanPencarian()">Cari</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION HASIL PENCARIAN (Awalnya Sembunyi, Berada di Luar Hero) -->
+    <section
+      id="sectionHasilCari"
+      class="section-container"
+      style="display: none"
+    >
+      <!-- Hero Header Cari Lomba -->
+      <div class="search-hero-box">
+        <h1 class="search-page-title">Cari Lomba</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Cari Lomba</span>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span id="breadcrumbKeyword" class="active-keyword">"Esai"</span>
+        </div>
+
+        <!-- Update Search Bar -->
+        <div class="update-search-bar">
+          <div class="update-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="searchInputUpdate"
+              value=""
+              placeholder="Cari lomba..."
+            />
+          </div>
+          <button class="btn-update-cari" onclick="jalankanPencarianUpdate()">
+            Update Cari
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Header Info -->
+      <div class="result-info-header">
+        <h2 class="result-title">
+          Hasil Pencarian untuk <span id="textKeywordHasil">"Esai"</span>
+        </h2>
+        <span id="textJumlahDitemukan" class="result-count"
+          >Menampilkan 0 Kompetisi ditemukan</span
+        >
+      </div>
+
+      <!-- Container Grid Kartu Hasil Cari -->
+      <div id="gridHasilCari" class="grid-lomba">
+        <!-- Kartu hasil filter JS akan masuk ke sini -->
+      </div>
+
+      <!-- Pagination Hasil Cari -->
+      <div id="paginationSearch" class="pagination-container">
+        <button class="btn-pagination disabled">Sebelumnya</button>
+        <button class="page-number active">1</button>
+        <button class="page-number">2</button>
+        <button class="page-number">3</button>
+        <span class="pagination-dots">...</span>
+        <button class="page-number">10</button>
+        <button class="btn-pagination active-nav">Selanjutnya</button>
+      </div>
+    </section>
+
+    <!-- SECTION LOMBA (DINAMIS) -->
+    <section id="sectionLombaUtama" class="section-container">
+      <!-- HEADER AWAL: LOMBA TERBARU -->
+      <div id="headerAwal" class="section-header">
+        <div>
+          <h2 class="section-title">Lomba Terbaru 🏆</h2>
+          <p class="section-desc">
+            Rekomendasi kompetisi terbaru yang hangat dan siap kamu ikuti.
+          </p>
+        </div>
+        <a
+          href="javascript:void(0)"
+          class="link-lihat-semua"
+          onclick="tampilkanSemua()"
+          >Lihat Semua &gt;</a
+        >
+      </div>
+
+      <!-- HEADER LENGKAP: SEMUA LOMBA AKTIF (Sembunyi di Awal) -->
+      <div id="headerLengkap" class="kategori-header" style="display: none">
+        <div class="kategori-title-group">
+          <div class="title-with-badge">
+            <h1 class="page-title">Semua Lomba Aktif</h1>
+            <span class="badge-total-lomba">142 Lomba</span>
+          </div>
+          <p class="page-desc">
+            Menampilkan seluruh kompetisi yang sedang membuka pendaftaran saat
+            ini.
+          </p>
+        </div>
+
+        <!-- FILTER SORTING -->
+        <div class="sort-group">
+          <label for="sort-select">Urutkan:</label>
+          <select id="sort-select" class="sort-select">
+            <option value="deadline">Deadline Terdekat</option>
+            <option value="terbaru">Terbaru</option>
+            <option value="hadiah">Hadiah Terbesar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- GRID CARDS -->
+      <div class="grid-lomba">
+        <!-- Card 1 -->
+        <div class="card-lomba">
+          <div class="card-img-wrapper">
+            <img
+              src="lomba1.jpg"
+              alt="National Web Design"
+              onerror="
+                this.src =
+                  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500'
+              "
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">UI/UX & Web</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">National Web Design Competition 2024</h3>
+            <p class="deadline-text">
+              <i class="fa-regular fa-calendar"></i> Deadline: 15 Okt 2024
+            </p>
+            <button class="btn-detail" onclick="openModal('lomba1')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-lomba">
+          <div class="card-img-wrapper">
+            <img
+              src="lomba2.jpg"
+              alt="Hackathon Indonesia"
+              onerror="
+                this.src =
+                  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500'
+              "
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">Coding & AI</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">Hackathon Indonesia Smart City</h3>
+            <p class="deadline-text">
+              <i class="fa-regular fa-calendar"></i> Deadline: 28 Okt 2024
+            </p>
+            <button class="btn-detail" onclick="openModal('lomba2')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-lomba">
+          <div class="card-img-wrapper">
+            <img
+              src="lomba3.jpg"
+              alt="Lomba Esai"
+              onerror="
+                this.src =
+                  'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500'
+              "
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">Karya Tulis</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">Lomba Esai Ilmiah Nasional</h3>
+            <p class="deadline-text">
+              <i class="fa-regular fa-calendar"></i> Deadline: 02 Nov 2024
+            </p>
+            <button class="btn-detail" onclick="openModal('lomba3')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4 (Sembunyi di Awal) -->
+        <div class="card-lomba kartu-tambahan" style="display: none">
+          <div class="card-img-wrapper">
+            <img
+              src="featured.png"
+              alt="Youth Innovation"
+              onerror="
+                this.src =
+                  'https://images.unsplash.com/photo-1511578314322-379afb476865?w=500'
+              "
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">Inovasi Sosial</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">Youth Innovation Summit ASEAN 2024</h3>
+            <div class="card-info-row">
+              <p class="deadline-text">
+                <i class="fa-regular fa-calendar"></i> Deadline: 25 Nov 2024
+              </p>
+              <span class="badge-status-aktif">Aktif</span>
+            </div>
+            <p class="hadiah-text">
+              Total Hadiah: <strong>Rp 150.000.000</strong>
+            </p>
+            <button class="btn-detail" onclick="openModal('featured')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5 (Sembunyi di Awal) -->
+        <div class="card-lomba kartu-tambahan" style="display: none">
+          <div class="card-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=500"
+              alt="Photography Competition"
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">Fotografi</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">Photography Competition: Human Interest</h3>
+            <div class="card-info-row">
+              <p class="deadline-text">
+                <i class="fa-regular fa-calendar"></i> Deadline: 01 Nov 2024
+              </p>
+              <span class="badge-status-aktif">Aktif</span>
+            </div>
+            <p class="hadiah-text">
+              Total Hadiah: <strong>Rp 10.000.000</strong>
+            </p>
+            <button class="btn-detail" onclick="openModal('lomba5')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6 (Sembunyi di Awal) -->
+        <div class="card-lomba kartu-tambahan" style="display: none">
+          <div class="card-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500"
+              alt="Data Science Olympiad"
+            />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge-kategori">Coding & AI</span>
+              <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
+            <h3 class="lomba-title">Data Science National Olympiad</h3>
+            <div class="card-info-row">
+              <p class="deadline-text">
+                <i class="fa-regular fa-calendar"></i> Deadline: 15 Des 2024
+              </p>
+              <span class="badge-status-aktif">Aktif</span>
+            </div>
+            <p class="hadiah-text">
+              Total Hadiah: <strong>Rp 40.000.000</strong>
+            </p>
+            <button class="btn-detail" onclick="openModal('lomba6')">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div
+        id="paginationBlock"
+        class="pagination-container"
+        style="display: none"
+      >
+        <button class="btn-pagination disabled">Sebelumnya</button>
+        <button class="page-number active">1</button>
+        <button class="page-number">2</button>
+        <button class="page-number">3</button>
+        <span class="pagination-dots">...</span>
+        <button class="page-number">10</button>
+        <button class="btn-pagination active-nav">Selanjutnya</button>
+      </div>
+    </section>
+
+    <!-- FEATURED COMPETITION -->
+    <section id="featuredSection" class="section-container">
+      <div class="featured-card">
+        <div class="featured-left">
+          <span class="badge-featured">Featured Competition</span>
+          <h2 class="featured-title">Youth Innovation Summit 2024</h2>
+          <p class="featured-desc">
+            Tantangan inovasi sosial terbesar tingkat ASEAN untuk menyalurkan
+            gagasan kreatif anak muda dalam pemecahan krisis iklim global. Total
+            hadiah Rp 150.000.000 + Funding!
+          </p>
+
+          <div class="featured-stats">
+            <div class="stat-item">
+              <span class="stat-value">Rp 150M+</span>
+              <span class="stat-label">Total Hadiah</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">ASEAN</span>
+              <span class="stat-label">Tingkat Wilayah</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">25 Nov</span>
+              <span class="stat-label">Deadline Pendaftaran</span>
+            </div>
+          </div>
+
+          <button class="btn-selengkapnya" onclick="openModal('featured')">
+            Selengkapnya
+          </button>
+        </div>
+
+        <div class="featured-right">
+          <img src="featured.png" alt="Youth Innovation Summit Winner" />
+        </div>
+      </div>
+    </section>
+
+    <!-- POP-UP MODAL OVERLAY -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <img id="modalImg" src="" alt="Detail Lomba" class="modal-banner" />
+
+        <div class="modal-body">
+          <span id="modalTag" class="badge-kategori">UI/UX</span>
+          <h2 id="modalTitle" class="modal-title">Judul Lomba</h2>
+
+          <div class="modal-info-grid">
+            <div>
+              <span class="info-label">PENYELENGGARA</span>
+              <p id="modalOrganizer" class="info-value">HMIF ITB</p>
+            </div>
+            <div>
+              <span class="info-label">DEADLINE</span>
+              <p id="modalDeadline" class="info-value">15 Okt 2024</p>
+            </div>
+            <div>
+              <span class="info-label">BIAYA</span>
+              <p id="modalFee" class="info-value">Gratis</p>
+            </div>
+          </div>
+
+          <h3>Deskripsi Lomba</h3>
+          <p id="modalDesc" class="modal-text">
+            Deskripsi lengkap mengenai lomba ini...
+          </p>
+
+          <h3>Syarat & Ketentuan</h3>
+          <ul id="modalRequirements" class="modal-list">
+            <li>
+              Terbuka untuk Mahasiswa/i aktif D3/D4/S1 di seluruh Indonesia.
+            </li>
+            <li>
+              Satu tim terdiri dari 1-3 orang dari perguruan tinggi yang sama.
+            </li>
+            <li>Karya belum pernah menjadi pemenang di kompetisi lain.</li>
+          </ul>
+
+          <div class="modal-actions">
+            <a href="detail.html" class="btn-daftar-modal">Daftar Sekarang</a>
+            <button class="btn-tutup-modal" onclick="closeModalForce()">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <a href="index.html" class="logo">
+            <img src="logo.png" alt="Competia Logo" class="logo-img" />
+            <span class="logo-text">Competia</span>
+          </a>
+          <div class="footer-links">
+            <a href="kontak.html">Hubungi Kami</a>
+            <a href="about.html">Tentang Kami</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <span class="ikuti-text">Ikuti Kami</span>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+      const lombaData = {
+        lomba1: {
+          title: "National Web Design Competition 2024",
+          tag: "UI/UX & Web",
+          img: "lomba1.jpg",
+          organizer: "Himpunan Mahasiswa Informatika ITB",
+          deadline: "15 Oktober 2024",
+          fee: "Gratis",
+          desc: "Ajang kompetisi desain website dan antarmuka pengguna tingkat nasional yang diselenggarakan untuk menguji kemampuan kreativitas serta implementasi desain responsif para talenta muda Indonesia.",
+          req: [
+            "Terbuka untuk Mahasiswa aktif D3/D4/S1 di seluruh universitas Indonesia.",
+            "Satu tim terdiri dari minimal 2 orang dan maksimal 3 orang.",
+            "Karya belum pernah dipublikasikan atau memenangkan kompetisi sejenis sebelumnya.",
+          ],
+        },
+        lomba2: {
+          title: "Hackathon Indonesia Smart City",
+          tag: "Coding & AI",
+          img: "hack.jpeg",
+          organizer: "Kementerian Kominfo & TechHub",
+          deadline: "28 Oktober 2024",
+          fee: "Rp 50.000 / Tim",
+          desc: "Tantangan pemrograman untuk menciptakan solusi digital berbasis AI guna memecahkan permasalahan perkotaan modern di Indonesia.",
+          req: [
+            "Terbuka untuk Umum dan Mahasiswa.",
+            "Satu tim terdiri dari maksimal 4 orang.",
+            "Wajib membawa peralatan perangkat keras dan perangkat lunak sendiri.",
+          ],
+        },
+        lomba3: {
+          title: "Lomba Esai Ilmiah Nasional",
+          tag: "Karya Tulis",
+          img: "esai.jpeg",
+          organizer: "BEM Universitas Indonesia",
+          deadline: "02 November 2024",
+          fee: "Gratis",
+          desc: "Kompetisi penulisan gagasan kritis dan ilmiah mahasiswa dalam rangka memberikan solusi inovatif terhadap tantangan global.",
+          req: [
+            "Mahasiswa aktif tingkat D3/S1 se-Indonesia.",
+            "Penulisan dapat dilakukan secara individu maupun tim (maks. 2 orang).",
+            "Naskah esai harus orisinal dan sesuai petunjuk teknis.",
+          ],
+        },
+        featured: {
+          title: "Youth Innovation Summit ASEAN 2024",
+          tag: "Inovasi Sosial",
+          img: "featured.png",
+          organizer: "ASEAN Youth Foundation",
+          deadline: "25 November 2024",
+          fee: "Gratis",
+          desc: "Tantangan inovasi sosial terbesar tingkat ASEAN untuk menyalurkan gagasan kreatif anak muda dalam pemecahan krisis iklim global. Total hadiah Rp 150.000.000 + Funding!",
+          req: [
+            "Pemuda berusia 18–25 tahun di wilayah ASEAN.",
+            "Mengirimkan proposal ide proyek inovasi sosial.",
+            "Peserta lolos babak penyisihan akan diundang presentasi di hadapan juri internasional.",
+          ],
+        },
+        lomba5: {
+          title: "Photography Competition: Human Interest",
+          tag: "Fotografi",
+          img: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=500",
+          organizer: "Komunitas Fotografi Indonesia",
+          deadline: "01 November 2024",
+          fee: "Gratis",
+          desc: "Lomba potret kehidupan sosial bermasyarakat dengan narasi visual yang kuat.",
+          req: [
+            "Terbuka untuk umum.",
+            "Menggunakan kamera DSLR, Mirrorless, atau Smartphone.",
+          ],
+        },
+        lomba6: {
+          title: "Data Science National Olympiad",
+          tag: "Coding & AI",
+          img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500",
+          organizer: "Data Science Indonesia",
+          deadline: "15 Desember 2024",
+          fee: "Rp 75.000",
+          desc: "Olimpiade pengolahan data dan Machine Learning tingkat nasional.",
+          req: [
+            "Mahasiswa D3/D4/S1 aktif se-Indonesia.",
+            "Individu atau kelompok maks 3 orang.",
+          ],
+        },
+      };
+
+      // FUNGSI UNTUK MEMBUKA SEMUA LOMBA SAAT KLIK "LIHAT SEMUA >"
+      function tampilkanSemua() {
+        document.getElementById("headerAwal").style.display = "none";
+        document.getElementById("headerLengkap").style.display = "flex";
+
+        const kartuTambahan = document.querySelectorAll(".kartu-tambahan");
+        kartuTambahan.forEach((card) => {
+          card.style.display = "block";
+        });
+
+        document.getElementById("paginationBlock").style.display = "flex";
+      }
+
+      // FUNGSI POP-UP MODAL
+      function openModal(id) {
+        const data = lombaData[id];
+        if (!data) return;
+
+        document.getElementById("modalTitle").innerText = data.title;
+        document.getElementById("modalTag").innerText = data.tag;
+        document.getElementById("modalOrganizer").innerText = data.organizer;
+        document.getElementById("modalDeadline").innerText = data.deadline;
+        document.getElementById("modalFee").innerText = data.fee;
+        document.getElementById("modalDesc").innerText = data.desc;
+
+        // Hubungkan tombol "Daftar Sekarang" dengan ID Lomba
+        const btnDaftar = document.querySelector(".btn-daftar-modal");
+        if (btnDaftar) {
+          btnDaftar.href = "detail.html?id=" + id;
+        }
+
+        const modalImg = document.getElementById("modalImg");
+        modalImg.src = data.img;
+        modalImg.onerror = function () {
+          this.src =
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600";
+        };
+
+        const reqList = document.getElementById("modalRequirements");
+        reqList.innerHTML = "";
+        data.req.forEach((item) => {
+          const li = document.createElement("li");
+          li.innerText = item;
+          reqList.appendChild(li);
+        });
+
+        // Tampilkan overlay modal
+        const overlay = document.getElementById("modalOverlay");
+        if (overlay) {
+          overlay.classList.add("active");
+          overlay.style.display = "flex"; // Memastikan modal muncul
+        }
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(e) {
+        if (e && e.target.id === "modalOverlay") {
+          closeModalForce();
+        }
+      }
+
+      function closeModalForce() {
+        const overlay = document.getElementById("modalOverlay");
+        if (overlay) {
+          overlay.classList.remove("active");
+          overlay.style.display = "none"; // Memastikan modal tertutup sempurna
+        }
+        document.body.style.overflow = "auto";
+      }
+
+      // LOGIKA PENCARIAN DINAMIS
+      function handleSearchKeyPress(e) {
+        if (e.key === "Enter") {
+          jalankanPencarian();
+        }
+      }
+
+      function jalankanPencarian() {
+        const keyword = document.getElementById("searchInputHero").value.trim();
+        if (keyword === "") return;
+        tampilkanHasilPencarian(keyword);
+      }
+
+      function jalankanPencarianUpdate() {
+        const keyword = document
+          .getElementById("searchInputUpdate")
+          .value.trim();
+        if (keyword === "") return;
+        tampilkanHasilPencarian(keyword);
+      }
+
+      function tampilkanHasilPencarian(keyword) {
+        // 1. Sembunyikan Hero, Lomba Utama, & Featured
+        const hero = document.getElementById("heroSection");
+        if (hero) hero.style.display = "none";
+
+        const sectionBiasa = document.getElementById("sectionLombaUtama");
+        if (sectionBiasa) sectionBiasa.style.display = "none";
+
+        const featured = document.getElementById("featuredSection");
+        if (featured) featured.style.display = "none";
+
+        // 2. Tampilkan Section Hasil Pencarian
+        const sectionSearch = document.getElementById("sectionHasilCari");
+        sectionSearch.style.display = "block";
+
+        // Update Text Keyword
+        document.getElementById("breadcrumbKeyword").innerText = `"${keyword}"`;
+        document.getElementById("textKeywordHasil").innerText = `"${keyword}"`;
+        document.getElementById("searchInputUpdate").value = keyword;
+
+        // Scroll otomatis ke paling atas layar
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Filter Data Lomba
+        const gridContainer = document.getElementById("gridHasilCari");
+        gridContainer.innerHTML = "";
+
+        const filterHasil = Object.keys(lombaData).filter((key) => {
+          const item = lombaData[key];
+          const query = keyword.toLowerCase();
+          return (
+            item.title.toLowerCase().includes(query) ||
+            item.tag.toLowerCase().includes(query) ||
+            item.organizer.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query)
+          );
+        });
+
+        // Update Jumlah Ditemukan
+        document.getElementById("textJumlahDitemukan").innerText =
+          `Menampilkan ${filterHasil.length} Kompetisi ditemukan`;
+
+        if (filterHasil.length === 0) {
+          gridContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px 0; color: #64748b;">
+              <i class="fa-regular fa-folder-open" style="font-size: 36px; margin-bottom: 10px; color: #cbd5e1;"></i>
+              <p>Tidak ada kompetisi yang cocok dengan kata kunci "<strong>${keyword}</strong>".</p>
+            </div>
+          `;
+          document.getElementById("paginationSearch").style.display = "none";
+          return;
+        }
+
+        document.getElementById("paginationSearch").style.display = "flex";
+
+        // Render Kartu Lomba Hasil Filter
+        filterHasil.forEach((key) => {
+          const item = lombaData[key];
+          const cardHTML = `
+            <div class="card-lomba">
+              <div class="card-img-wrapper">
+                <img src="${item.img}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500'" />
+              </div>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="badge-kategori">${item.tag}</span>
+                  <button class="btn-bookmark" onclick="toggleBookmark(this)">
+                    <i class="fa-regular fa-bookmark"></i>
+                  </button>
+                </div>
+                <h3 class="lomba-title">${item.title}</h3>
+                <p class="deadline-text">
+                  <i class="fa-regular fa-calendar"></i> Deadline: ${item.deadline}
+                </p>
+                <button class="btn-detail" onclick="openModal('${key}')">Lihat Detail</button>
+              </div>
+            </div>
+          `;
+          gridContainer.innerHTML += cardHTML;
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModalForce();
+      });
+    </script>
+  </body>
+</html>

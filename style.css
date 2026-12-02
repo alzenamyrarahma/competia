@@ -1,0 +1,2111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  /* Menggunakan gambar pola*/
+  background-image: url("bg.png");
+  background-repeat: repeat; /* Biar polanya nyambung terus ke bawah */
+  background-color: #fdfbfb;
+  color: #ffffff; /* Ubah warna teks jadi putih biar kelihatan jelas di background gelap */
+}
+
+/* NAVBAR */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 18px;
+  color: #3b82f6;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.nav-links a.active {
+  color: #3b82f6;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.btn-hubungi {
+  border: 1px solid #3b82f6;
+  color: #3b82f6;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-hubungi:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+/* HERO SECTION - Memakai Gambar Banner Biru Wave */
+.hero {
+  background: url("hero-bg.png") no-repeat center center;
+  background-size: cover;
+  padding: 70px 20px 90px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto 30px auto;
+}
+
+.search-bar {
+  background: #ffffff;
+  padding: 6px 6px 6px 16px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.search-icon {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: #334155;
+}
+
+.btn-cari {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* SECTION COMMON */
+.section-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.section-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.link-lihat-semua {
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* CARDS LOMBA */
+.grid-lomba {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-lomba {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.card-img-wrapper {
+  height: 160px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.badge-kategori {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.btn-bookmark {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.lomba-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.deadline-text {
+  font-size: 11px;
+  color: #ef4444;
+  margin-bottom: 16px;
+}
+
+.btn-detail {
+  display: block;
+  text-align: center;
+  background: #f8fafc;
+  color: #3b82f6;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+}
+
+/* FEATURED COMPETITION */
+.featured-card {
+  background: #3b82f6;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  gap: 30px;
+  color: white;
+  align-items: center;
+}
+
+.featured-left {
+  flex: 1;
+}
+
+.badge-featured {
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.featured-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.featured-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+.featured-stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.btn-selengkapnya {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.featured-right {
+  width: 320px;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.featured-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid #f1f5f9;
+  padding: 30px 0;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.footer-links a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.ikuti-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons a {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   POP-UP MODAL STYLES (Tambahan Baru)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  color: #1e293b;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #475569;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.modal-banner {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 8px 0 16px 0;
+  color: #0f172a;
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.info-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.info-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.modal-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: #0f172a;
+}
+
+.modal-text {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.modal-list {
+  font-size: 13px;
+  color: #475569;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-daftar-modal {
+  flex: 2;
+  background: #3b82f6;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn-tutup-modal {
+  flex: 1;
+  background: #e2e8f0;
+  color: #475569;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+/* EFEK HOVER & VERIFIKASI SELEKSI */
+
+/* 1. Efek saat kartu lomba diarahkan kursor */
+.card-lomba {
+  transition: all 0.2s ease-in-out;
+}
+
+.card-lomba:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2); /* Efek bayangan biru halus */
+  border-color: #3b82f6;
+}
+
+/* 2. Efek saat tombol "Lihat Detail" diarahkan kursor */
+.btn-detail {
+  transition: all 0.2s ease;
+}
+
+.btn-detail:hover {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.btn-detail:active {
+  transform: scale(0.98); /* Efek tombol tertekan */
+}
+
+/* 3. Efek saat tombol Bookmark diklik / di-hover */
+.btn-bookmark {
+  transition: all 0.2s ease;
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.btn-bookmark:hover {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+/* Status Bookmark Aktif (Warna berubah biru terang) */
+.btn-bookmark i.fa-solid {
+  color: #3b82f6 !important;
+}
+
+/* 4. Efek Tombol Selengkapnya */
+.btn-selengkapnya:hover {
+  background: #ffffff;
+  color: #3b82f6;
+}
+/* =========================================
+   EFEK HOVER & AKTIF UNTUK NAVBAR & HERO
+   ========================================= */
+
+/* 1. Menu Navigasi (Beranda, Submit, Saved, Kategori, Blog) */
+.nav-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #3b82f6; /* Berubah warna jadi biru saat di-hover */
+}
+
+/* Garis bawah animasi halus untuk menu navbar */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #3b82f6;
+  transition: width 0.2s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%; /* Garis bawah memanjang pas kursor nempel */
+}
+
+/* 2. Tombol "Hubungi Kami" di Navbar */
+.btn-hubungi {
+  transition: all 0.2s ease;
+}
+
+.btn-hubungi:hover {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-hubungi:active {
+  transform: translateY(0);
+}
+
+/* 3. Input & Tombol "Cari" di Hero Section */
+.search-bar {
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+/* Efek saat kolom pencarian diklik/fokus */
+.search-bar:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.btn-cari {
+  transition: all 0.2s ease;
+}
+
+.btn-cari:hover {
+  background: #2563eb; /* Biru sedikit lebih gelap pas di-hover */
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-cari:active {
+  transform: scale(0.96); /* Efek membal saat ditekan */
+}
+
+/* 4. Logo Brand Competia */
+.logo {
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.03); /* Sedikit membesar pas di-hover */
+}
+/* =========================================
+   HALAMAN KATEGORI / SEMUA LOMBA AKTIF
+   ========================================= */
+
+.kategori-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.badge-total-lomba {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.page-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.sort-select {
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #0f172a;
+  outline: none;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* CARDS ADAPTATION FOR KATEGORI */
+.card-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.badge-status-aktif {
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.hadiah-text {
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.hadiah-text strong {
+  color: #16a34a;
+}
+
+/* PAGINATION */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.btn-pagination {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.btn-pagination.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-pagination.active-nav {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.page-number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.page-number.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.pagination-dots {
+  color: #94a3b8;
+  font-weight: 600;
+}
+/* Styling Header "Semua Lomba Aktif" & Pagination */
+.kategori-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.badge-total-lomba {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.page-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.sort-select {
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #0f172a;
+  outline: none;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.card-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.badge-status-aktif {
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.hadiah-text {
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.hadiah-text strong {
+  color: #16a34a;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.btn-pagination {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.btn-pagination.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-pagination.active-nav {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.page-number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.page-number.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.pagination-dots {
+  color: #94a3b8;
+  font-weight: 600;
+}
+/* =========================================
+   HALAMAN SUBMIT NEW LOMBA
+   ========================================= */
+
+/* Header Submit Hero */
+.submit-hero {
+  background: #f0f7ff;
+  padding: 40px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.submit-hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.submit-hero-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.submit-hero-subtitle {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Container Grid 2 Kolom */
+.submit-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  align-items: start;
+  margin-top: 35px;
+}
+
+/* Card Form Kiri */
+.form-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.form-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.form-label span {
+  color: #ef4444;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Upload Box */
+.upload-box {
+  border: 2px dashed #bfdbfe;
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-box:hover {
+  background: #dbeafe;
+  border-color: #3b82f6;
+}
+
+.upload-icon-wrapper {
+  width: 42px;
+  height: 42px;
+  background: #ffffff;
+  color: #3b82f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
+}
+
+.upload-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.upload-subtitle {
+  font-size: 10px;
+  color: #64748b;
+}
+
+/* Tombol Submit */
+.btn-submit-lomba {
+  width: 100%;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s ease;
+}
+
+.btn-submit-lomba:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn-submit-lomba:active {
+  transform: scale(0.99);
+}
+
+/* Card Ketentuan Kanan */
+.ketentuan-card {
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.ketentuan-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #3b82f6;
+  margin-bottom: 20px;
+}
+
+.ketentuan-header i {
+  font-size: 18px;
+}
+
+.ketentuan-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ketentuan-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ketentuan-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ketentuan-list li span {
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.ketentuan-list li p {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Responsive Tablet/Mobile */
+@media (max-width: 850px) {
+  .submit-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   HALAMAN DETAIL LOMBA
+   ========================================= */
+
+/* Hero Detail Banner */
+.detail-hero {
+  background: #f8fafc;
+  padding: 24px 20px 30px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-hero-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  color: #3b82f6;
+}
+
+.breadcrumb i {
+  font-size: 8px;
+}
+
+.breadcrumb span {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.detail-main-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+/* Grid Layout Detail */
+.detail-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+/* Bagian Kiri */
+.detail-poster-wrapper {
+  width: 100%;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.detail-poster-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-section {
+  margin-bottom: 30px;
+}
+
+.detail-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.detail-paragraph {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.detail-requirements-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-requirements-list li {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Sidebar Kanan */
+.info-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  margin-bottom: 20px;
+}
+
+.info-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  margin-bottom: 16px;
+}
+
+.info-label-sm {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.info-value-md {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.btn-ikuti-sekarang {
+  display: block;
+  text-align: center;
+  background: #3b82f6;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 24px;
+  transition: all 0.2s ease;
+}
+
+.btn-ikuti-sekarang:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Share Card */
+.share-card {
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.share-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-share {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-share:hover {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .detail-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   HASIL PENCARIAN DI BERANDA
+   ========================================= */
+
+.search-hero-box {
+  background: #f8fafc;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+  margin-bottom: 30px;
+}
+
+.search-page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.active-keyword {
+  color: #3b82f6 !important;
+  font-weight: 700;
+}
+
+.update-search-bar {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  max-width: 800px;
+}
+
+.update-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.update-input-wrapper .search-icon {
+  position: absolute;
+  left: 16px;
+  color: #3b82f6;
+  font-size: 14px;
+}
+
+.update-input-wrapper input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+}
+
+.btn-update-cari {
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-update-cari:hover {
+  background: #2563eb;
+}
+
+.result-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.result-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.result-title span {
+  color: #3b82f6;
+}
+
+.result-count {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+/* =========================================
+   HALAMAN SAVED LOMBA
+   ========================================= */
+
+.saved-hero {
+  background: #f8fafc;
+  padding: 36px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.saved-hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.saved-hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.saved-hero-subtitle {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.saved-container {
+  margin-top: 36px;
+}
+
+.btn-bookmark.active-saved i {
+  color: #3b82f6;
+}
+
+/* Notice Text Bawah Grid */
+.saved-notice {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 30px;
+}
+
+.notice-primary {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.notice-secondary {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.notice-secondary a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.notice-secondary a:hover {
+  text-decoration: underline;
+}
+/* =========================================
+   HALAMAN KATEGORI LOMBA
+   ========================================= */
+
+.kategori-hero {
+  background: #f8fafc;
+  padding: 36px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.kategori-hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.kategori-hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.kategori-hero-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+/* Category Pills Filter */
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-btn {
+  background: #ffffff;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.pill-btn.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.kategori-container {
+  margin-top: 36px;
+}
+/* =========================================
+   HALAMAN BLOG & ARTIKEL
+   ========================================= */
+
+.blog-hero {
+  background: #f0f7ff;
+  padding: 45px 20px 50px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.blog-hero-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.blog-hero-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+/* Search Bar Blog */
+.blog-search-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 6px 6px 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.blog-search-bar .search-icon {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+.blog-search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  color: #1e293b;
+  background: transparent;
+}
+
+.btn-cari-blog {
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-cari-blog:hover {
+  background: #2563eb;
+}
+
+/* Main Container Grid Blog */
+.blog-container {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Blog Card Style */
+.card-blog {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card-blog:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.blog-img-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.blog-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 20px;
+}
+
+.blog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge-blog-tag {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.blog-date {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.blog-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.blog-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.link-baca {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link-baca:hover {
+  text-decoration: underline;
+}
+
+/* State Jika Artikel Tidak Ditemukan */
+.no-article-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.no-article-state i {
+  font-size: 42px;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.no-article-state h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.no-article-state p {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-reset-blog {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset-blog:hover {
+  background: #dbeafe;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   HALAMAN TENTANG KAMI (ABOUT)
+   ========================================= */
+
+.about-hero-section {
+  background: #f0f7ff;
+  padding: 60px 20px 80px 20px;
+  min-height: calc(100vh - 160px);
+}
+
+.about-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-header-text {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px auto;
+}
+
+.about-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.about-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Grid Layout Tim */
+.team-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.team-grid-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.team-grid-bottom .team-card {
+  width: calc(33.333% - 20px);
+}
+
+/* Card Style & Image Box */
+.team-card {
+  display: flex;
+  justify-content: center;
+}
+
+.team-img-box {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: 310px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 12px 12px 0 12px;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.06);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+.team-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+}
+
+/* Badge Nama & Peran Miring */
+.team-badge {
+  position: absolute;
+  bottom: 15px;
+  left: -10px;
+  right: -10px;
+  background: #3b82f6;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-rotate-left {
+  transform: rotate(-4deg);
+}
+
+.badge-rotate-right {
+  transform: rotate(3deg);
+}
+
+.team-name {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.team-role {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .team-grid-top {
+    grid-template-columns: 1fr;
+  }
+  .team-grid-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+  .team-grid-bottom .team-card {
+    width: 100%;
+  }
+}
+/* =========================================
+   HALAMAN HUBUNGI KAMI (KONTAK)
+   ========================================= */
+
+.kontak-hero {
+  background: #f0f7ff;
+  padding: 50px 20px 80px 20px;
+  min-height: calc(100vh - 160px);
+}
+
+.kontak-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.kontak-header-text {
+  margin-bottom: 40px;
+}
+
+.kontak-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.kontak-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* Grid Layout Form & Sidebar */
+.kontak-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Card Form Kiri */
+.kontak-form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f1f5f9;
+}
+
+.btn-kirim-pesan {
+  width: 100%;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+
+.btn-kirim-pesan:hover {
+  background: #2563eb;
+}
+
+/* Sidebar Kanan */
+.kontak-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-kontak-card,
+.sosmed-kontak-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+/* List Item Info Kontak */
+.kontak-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kontak-item:last-child {
+  margin-bottom: 0;
+}
+
+.icon-circle {
+  width: 36px;
+  height: 36px;
+  background: #eff6ff;
+  color: #3b82f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.info-val-bold {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+/* Pill Button Instagram */
+.pill-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pill-instagram i {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.pill-instagram:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.pill-instagram:hover i {
+  color: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .kontak-grid {
+    grid-template-columns: 1fr;
+  }
+}
